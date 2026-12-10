@@ -35,9 +35,9 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1. The project has different parts for the chat interface, backend, AI agent and tools. Each part has its own job, which makes the project easier to manage, test and update.
+1. The project has different parts for the chat interface, backend, AI agent and tools. Each part has its own job, which makes the project easier to manage, test and update. In Module 3b, I built a LangGraph agent that orchestrates the AI model and tools: the model node decides which tools to call, the tool execution node calls them and gives results back to the model, and a routing edge enforces the 4-call spending limit. Before the agent runs, a guard checks the message for other employees' staff IDs and refuses those requests before any AI call reaches the model.
 2. The AI searches the employee handbook and uses the relevant rules to answer questions. We also check whether the rule IDs mentioned in the answer actually came from the search results.
-3. The get_my_expense_claims tool only shows claims belonging to the employee who is asking. It gets the employee ID from asker_id in request metadata, not from the user's message.
+3. The get_my_expense_claims tool only shows claims belonging to the employee who is asking. It gets the employee ID from asker_id in request metadata, not from the user's message. In Module 3b, I added a guard that checks every message for staff IDs (like E012 or e012) using a regex pattern. If the message mentions another employee's ID, the guard returns a refusal immediately—before any AI call or tool call happens—so no question about someone else's data can reach the model.
 4. The application tries again if the API fails. It waits a little longer after each attempt and stops after 3 tries if the problem continues.
 5. The project uses sample data instead of real employee information. API keys are stored in .env, and the employee's identity comes from request metadata rather than the chat message.
 6. We use vector search to find relevant handbook information and sets to check rule IDs quickly. In Module 3a, we use csv.DictReader to read expense claims and sort them by date.
