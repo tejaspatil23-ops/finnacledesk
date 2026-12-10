@@ -10,7 +10,7 @@ D. Other (please describe)
 
 **Recommended:** A - csv.DictReader is simpler for this small file and avoids adding complexity.
 
-[Answer]:
+[Answer]: A - Use csv.DictReader
 
 ---
 
@@ -24,7 +24,7 @@ D. Other (please describe)
 
 **Recommended:** A - The file should always exist, so a missing file is a configuration error worth reporting.
 
-[Answer]:
+[Answer]: A — Raise an error if the CSV file is missing.
 
 ---
 
@@ -38,7 +38,7 @@ D. Other (please describe)
 
 **Recommended:** A - The requirement specifies YYYY-MM-DD, and the CSV already has this format.
 
-[Answer]:
+[Answer]: A — Keep dates as strings in YYYY-MM-DD format.
 
 ---
 
@@ -52,7 +52,7 @@ D. Other (please describe)
 
 **Recommended:** A - JSON numbers are easier for the model to work with and match standard practice.
 
-[Answer]:
+[Answer]: A — Return amounts as numbers (e.g., 4200), without the ₹ symbol.
 
 ---
 
@@ -66,7 +66,7 @@ D. Other (please describe)
 
 **Recommended:** B - submitted_on represents when the claim entered the system, which is the natural ordering.
 
-[Answer]:
+[Answer]: A — Sort by expense_date, newest first.
 
 ---
 
@@ -78,9 +78,9 @@ B. JSON object with message: {"claims": [], "message": "No claims found"}
 C. Raise an error  
 D. Other (please describe)
 
-**Recommended:** A - Empty list is simplest and matches how search results work (no results = empty list).
+**Recommended:** A - Empty list is simplest and matches how search results work (no results = empty list) 
 
-[Answer]:
+[Answer]: A — Return an empty list [] 
 
 ---
 

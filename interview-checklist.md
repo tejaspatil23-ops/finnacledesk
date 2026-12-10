@@ -35,11 +35,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
-2.
-3.
-4.
-5.
-6.
-7.
-8.
+1. The project has different parts for the chat interface, backend, AI agent and tools. Each part has its own job, which makes the project easier to manage, test and update.
+2. The AI searches the employee handbook and uses the relevant rules to answer questions. We also check whether the rule IDs mentioned in the answer actually came from the search results.
+3. The get_my_expense_claims tool only shows claims belonging to the employee who is asking. It gets the employee ID from asker_id in request metadata, not from the user's message.
+4. The application tries again if the API fails. It waits a little longer after each attempt and stops after 3 tries if the problem continues.
+5. The project uses sample data instead of real employee information. API keys are stored in .env, and the employee's identity comes from request metadata rather than the chat message.
+6. We use vector search to find relevant handbook information and sets to check rule IDs quickly. In Module 3a, we use csv.DictReader to read expense claims and sort them by date.
+7. The cost and response time depend on the number of AI calls and tokens used. We can check these details using the response information and LangSmith.
+8. I worked on the project step by step using Kiro. I implemented handbook search in Module 2 and the employee-specific expense claims tool in Module 3a, and tested my implementation. 
