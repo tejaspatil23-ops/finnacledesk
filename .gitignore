@@ -43,4 +43,5 @@ Thumbs.db
 data/claims.db
 data/claims.db-journal
 
-approval.key
+# Signing key for approval links (Module 5); the desk creates it
+data/approval.key
